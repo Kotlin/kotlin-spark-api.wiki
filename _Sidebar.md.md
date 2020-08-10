@@ -1,3 +1,3 @@
-  * [[Introduction|Introduction]]
-  * [[Getting Started|Quick-Start-Guide]]
-  * [[API Reference|API-Reference]]
+  [[Introduction|Home]]
+  [[Getting Started|Quick-Start-Guide]]
+  [[API Reference|API-Reference]]
