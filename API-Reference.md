@@ -158,7 +158,7 @@ This wrapper over SparkSession which provides several additional methods to crea
 </tr>
 <tr>
 <td> showDS </td>
-<td> Alternative to Dataset.show which returns surce dataset. Useful in debug purposes when you need to view contant of dataset as intermediate operation.
+<td> Alternative to <code>Dataset.show</code> which returns source dataset. Useful for debug purposes when you need to view content of dataset as intermediate operation.
 
 <code>fun <T : Any?> Dataset<T>.showDS(numRows: Int, truncate: Boolean): Dataset<T></code> </td>
 </tr>
@@ -192,13 +192,15 @@ This wrapper over SparkSession which provides several additional methods to crea
 <tr>
 <td> withCached </td>
 <td> 
-This function creates block, where one can call any further computations on already cached dataset Data will be unpersisted automatically at the end of computationit may be useful in many situatiions, for example when one needs to write data to several targets
+This function creates block, where one can call any further computations on already cached dataset. Data will be unpersisted automatically at the end of computation it may be useful in many situations, for example when one needs to write data to several targets.
+
 <code>ds.withCached {
   write()
      .also { it.orc("First destination") }
      .also { it.avro("Second destination") }
 }
 </code>
+
 <code>inline fun <T : Any?, R : Any?> Dataset<T>.withCached(blockingUnpersist: Boolean, executeOnCached: Dataset<T>.() -> R): R</code>
  </td>
 </tr>
@@ -214,6 +216,20 @@ inline fun withSpark(builder: SparkSession.Builder, logLevel: SparkLogLevel, fun
 
  </td>
 </tr>
+</table>
 
+# Properties
+
+<table>
+<tr>
+<td> ENCODERS </td>
+<td> <code>@JvmField()
+val ENCODERS: Map<KClass<*>, Encoder<*>></code> </td>
+</tr>
+
+<tr>
+<td> sparkContext </td>
+<td> <code>val SparkSession.sparkContext: SparkContext</code> </td>
+</tr>
 
 </table>
