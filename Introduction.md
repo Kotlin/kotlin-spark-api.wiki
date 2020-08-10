@@ -1,0 +1,3 @@
+Welcome to the Kotlin for Apache® Spark™ Documentation! 
+
+This project adds a missing layer of compatibility between Kotlin and Apache Spark. It allows Kotlin developers to use familiar language features such as data classes, and lambda expressions as simple expressions in curly braces or method references.
