@@ -22,11 +22,11 @@ This wrapper over SparkSession which provides several additional methods to crea
 
 <table>
 <tr>
-<td> && </td>
+<td> <code>&&</code> </td>
 <td> <code>infix fun Column.&&(c: Column): Column</code> </td>
 </tr>
 <tr>
-<td> == </td>
+<td> <code>==</code> </td>
 <td> <code>infix fun Column.==(c: Column): Column</code> </td>
 </tr>
 <tr>
