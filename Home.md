@@ -6,4 +6,4 @@ It allows Kotlin developers to use familiar language features such as data class
 
 Don't know where to start? Take a look at our [Quick Start Guide](https://github.com/JetBrains/kotlin-spark-api/wiki/Quick-Start-Guide)!
 
-And if you want, you can take a look at the full [API Reference](https://jetbrains.github.io/kotlin-spark-api)
+And if you want, you can take a look at the full [API Reference](https://jetbrains.github.io/kotlin-spark-api).
