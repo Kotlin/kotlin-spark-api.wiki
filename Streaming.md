@@ -9,6 +9,10 @@ We shall also provide a quick example below:
 // Automatically provides ssc: JavaStreamingContext which starts and awaits termination or timeout
 withSparkStreaming(batchDuration = Durations.seconds(1), timeout = 10_000) { // this: KSparkStreamingSession
 
+    setRunAfterStart {
+        println("Stream is started")
+    }
+
     // create input stream for, for instance, Netcat: `$ nc -lk 9999`
     val lines: JavaReceiverInputDStream<String> = ssc.socketTextStream("localhost", 9999)
   
@@ -71,6 +75,17 @@ withSparkStreaming(...) { // this: KSparkStreamingSession
     }
 }
 ```
+
+## Checkpoints
+
+A feature of Spark Streaming is [checkpointing](https://spark.apache.org/docs/latest/streaming-programming-guide.html#checkpointing). This can also be done easily from the Kotlin API like:
+```kotlin
+withSparkStreaming(batchDuration = ..., checkPointPath = "/path/to/checkpoint") {
+    // contents will only only be run the first time
+    // the second time, the stream transformations will be read from the checkpoint
+}
+```
+NOTE: If `setRunAfterStart {}` is used, this is also only executed if the checkpoint is empty.
 
 ## Key / Value streams
 Using the Java API, it's necessary to use `mapToPair {}` to get a `JavaPairDStream` and specific key/value functions like `reduceByKey {}` on a `JavaDStream`. In Kotlin, however, we have extension functions, which makes it possible to have these types of functions accessible directly on `JavaStream<Tuple2<*, *>>`, so we can simply do:
