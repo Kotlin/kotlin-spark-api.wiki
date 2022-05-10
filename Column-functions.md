@@ -1,3 +1,5 @@
+## Operator functions
+
 Similar to the Scala API for `Columns`, many of the operator functions could be ported over.
 For example:
 ```kotlin
@@ -63,26 +65,28 @@ In short, all supported operators are:
    - same in Scala
    - in Java: `mod()`
 
+## QOL additions
 Secondly, there are some quality of life additions as well:
 
 In Kotlin, Ranges are often
-used to solve inclusive/exclusive situations for a range. So, you can now do:
+used to solve inclusive/exclusive situations for a range. So, instead of `between(a, b)` you can now do:
 ```kotlin
 dataset.where( col("colA") inRangeOf 0..2 )
 ```
 
-Also, for columns containing map- or array like types:
+Also, for columns containing map- or array like types, instead of `getItem()` we have:
 
 ```kotlin
 dataset.where( col("colB")[0] geq 5 )
 ```
 
+## Using reflection for Column names
 Finally, thanks to Kotlin reflection, we can provide a type- and refactor safe way
 to create `TypedColumn`s and with those a new Dataset from pieces of another using the `selectTyped()` function, added to the API:
 ```kotlin
 val dataset: Dataset<YourClass> = ...
-val newDataset: Dataset<Pair<TypeA, TypeB>> = dataset.selectTyped(col(YourClass::colA), col(YourClass::colB))
+val newDataset: Dataset<Tuple2<TypeA, TypeB>> = dataset.selectTyped(col(YourClass::colA), col(YourClass::colB))
 
 // Alternatively, for instance when working with a Dataset<Row>
-val typedDataset: Dataset<Pair<String, Int>> = otherDataset.selectTyped(col("a").`as`<String>(), col("b").`as`<Int>())
+val typedDataset: Dataset<Tuple2<String, Int>> = otherDataset.selectTyped(col("a").`as`<String>(), col("b").`as`<Int>())
 ```
