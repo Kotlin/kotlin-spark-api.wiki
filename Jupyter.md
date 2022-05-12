@@ -10,6 +10,8 @@ To define a certain version of Spark or the API itself, simply add it like this:
 %use spark(spark=3.2, v=1.1.0)
 ```
 
+NOTE: You need `kotlin-jupyter-kernel` to be at least version 0.11.0.83 for the Kotlin Spark API to work. Also, if the `%use spark` magic does not output "Spark session has been started...", and `%use spark-streaming` doesn't work at all, add `%useLatestDescriptors` above it.
+
 Inside the notebook a Spark session will be initiated automatically. This can be accessed via the `spark` value.
 `sc: JavaSparkContext` can also be accessed directly. The API operates pretty similarly.
 
