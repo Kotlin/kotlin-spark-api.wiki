@@ -26,4 +26,4 @@
     - `.withName(name: String)`. Will give the (named) udf the (new) name `name`.
 
 ## Example
-See the [examples in code](examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/UDFs.kt)
+See the [examples in code](https://github.com/Kotlin/kotlin-spark-api/tree/main/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/UDFs.kt)
