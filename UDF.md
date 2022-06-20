@@ -25,4 +25,4 @@
     - `.register(name: String)`. Will register the (vararg) UDF or UDAF with (new) name.
     - `.withName(name: String)`. Will give the (named) udf the (new) name `name`.
 
-
+## Example
