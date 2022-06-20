@@ -4,4 +4,5 @@
 [[Streaming|Streaming]]<br/>
 [[Tuples|Tuples]]<br/>
 [[Jupyter|Jupyter]]<br/>
+[[UDF|UDF]]<br/>
 [[API Reference|https://kotlin.github.io/kotlin-spark-api]]<br/>
