@@ -18,8 +18,8 @@
   - `D`
     - `nondeterministic`. A Boolean. Optional, defaults to `false`. Updates (vararg) UDF or UDAF to non-deterministic. For instance, for randomization.
   - `E` (xor with `C`)
-    - `func`. An in-place UDF lambda.
-    - `varargFunc`. An in-place vararg UDF lambda (= takes a single array as parameter).
+    - `func`. An in-place UDF lambda (won't provide name, unless specified in `B` or `F`).
+    - `varargFunc`. An in-place vararg UDF lambda (= takes a single array as parameter) (won't provide name, unless specified in `B` or `F`).
   - `F` (Optional, or)
     - `.register()`. Will register the (vararg) UDF or UDAF. Requires `B` or requires `C` to be a `NamedUserDefinedFunction`, an `Aggregator`, or a (vararg) UDF / UDAF function reference.
     - `.register(name: String)`. Will register the (vararg) UDF or UDAF with (new) name.
