@@ -27,4 +27,3 @@
 
 ## Example
 See the [examples in code](https://github.com/Kotlin/kotlin-spark-api/blob/main/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/UDFs.kt).
-[TEMP](https://github.com/Kotlin/kotlin-spark-api/blob/udf%2B/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/UDFs.kt)
