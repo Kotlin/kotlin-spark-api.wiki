@@ -70,7 +70,7 @@ Here's what the `pom.xml` looks like for this example:
         </dependency>
         <dependency> <!-- Kotlin Spark API dependency -->
             <groupId>org.jetbrains.kotlinx.spark</groupId>
-            <artifactId>kotlin-spark-api-3.2_2.12</artifactId>
+            <artifactId>kotlin-spark-api-3.2</artifactId>
             <version>1.1.0</version>
         </dependency>
         <dependency> <!-- Spark dependency -->
@@ -161,7 +161,7 @@ dependencies {
   // Kotlin stdlib
   implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.6.21'
   // Kotlin Spark API
-  implementation 'org.jetbrains.kotlinx.spark:kotlin-spark-api-3.2_2.12:1.1.0'  // Apache Spark
+  implementation 'org.jetbrains.kotlinx.spark:kotlin-spark-api-3.2:1.1.0'  // Apache Spark
   compileOnly 'org.apache.spark:spark-sql_2.12:3.2.1'
 }
 
