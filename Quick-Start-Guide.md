@@ -188,4 +188,4 @@ Once you have your jar, you can execute the packaged application with `./bin/spa
 
 `YOUR_SPARK_HOME/bin/spark-submit --class "SimpleApp" --master local [path to your jar]`
 
-This example is also available as a [GitHub repo](https://github.com/MKhalusova/kotlin-spark-example), feel free to give it a try.
+This example is also available as (outdated) [GitHub repo](https://github.com/MKhalusova/kotlin-spark-example), feel free to give it a try.
