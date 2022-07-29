@@ -34,4 +34,4 @@ in whichever cell you want.
 Check out the [example](https://github.com/Kotlin/kotlin-spark-api/blob/release/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/JupyterExample.ipynb).
 If a running stream is interrupted by Jupyter, an attempt will be made to close the stream itself so no Spark session will remain running in the background.
 
-NOTE: You need `kotlin-jupyter-kernel` to be at least version 0.11.0.95 for the Kotlin Spark API to work. Also, if the `%use spark` magic does not output "Spark session has been started...", and `%use spark-streaming` doesn't work at all, add `%useLatestDescriptors` above it.
+NOTE: You need `kotlin-jupyter-kernel` to be at least version 0.11.0.140 for the Kotlin Spark API to work. Also, if the `%use spark` magic does not output "Spark session has been started...", and `%use spark-streaming` doesn't work at all, add `%useLatestDescriptors` above it.
