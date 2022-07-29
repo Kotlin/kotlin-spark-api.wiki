@@ -22,7 +22,6 @@ Inside the notebook a Spark session will be initiated automatically. This can be
 `sc: JavaSparkContext` can also be accessed directly. The API operates pretty similarly.
 
 There is also support for HTML rendering of Datasets and simple (Java)RDDs.
-Check out the [example](examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/JupyterExample.ipynb) as well.
 The looks of these renders can be adjusted by setting either `sparkProperties.displayTruncate` (which adjusts the number of characters per cell) or `sparkProperties.displayLimit` (which adjusts the number of rows per table).
 
 
@@ -32,7 +31,7 @@ To use Spark Streaming abilities, instead use
 ```
 This does not start a Spark session right away, meaning you can call `withSparkStreaming(batchDuration) {}` 
 in whichever cell you want.
-Check out the [example](examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/streaming/JupyterStreamingExample.ipynb).
+Check out the [example](https://github.com/Kotlin/kotlin-spark-api/blob/release/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/JupyterExample.ipynb).
 If a running stream is interrupted by Jupyter, an attempt will be made to close the stream itself so no Spark session will remain running in the background.
 
 NOTE: You need `kotlin-jupyter-kernel` to be at least version 0.11.0.95 for the Kotlin Spark API to work. Also, if the `%use spark` magic does not output "Spark session has been started...", and `%use spark-streaming` doesn't work at all, add `%useLatestDescriptors` above it.
