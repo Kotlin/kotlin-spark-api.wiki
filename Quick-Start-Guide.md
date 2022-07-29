@@ -1,11 +1,11 @@
 This tutorial provides instructions to help you get started with Kotlin Spark API. We use an example similar to the official [Apache Spark 
-Quick Start Guide](https://spark.apache.org/docs/3.2.1/quick-start.html#self-contained-applications). 
+Quick Start Guide](https://spark.apache.org/docs/3.3.0/quick-start.html#self-contained-applications). 
 You'll learn what you need to set up your environment, how to write, package and execute a simple self-contained application.
  
 Prerequisites:
 - You need to have Java installed and have the JAVA_HOME environment variable pointing to the Java installation.
 - You need to have Apache Spark installed and have SPARK_HOME environment variable pointing to the Spark installation. 
-We recommend using Apache Spark 3.2.1 version. You can download it from the [Spark official website](https://spark.apache.org/downloads.html).
+We recommend using Apache Spark 3.3.0 version. You can download it from the [Spark official website](https://spark.apache.org/downloads.html).
    
 
 ## Self-contained application
@@ -58,7 +58,7 @@ Here's what the `pom.xml` looks like for this example:
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <kotlin.version>1.6.21</kotlin.version>
+        <kotlin.version>1.7.10</kotlin.version>
         <kotlin.code.style>official</kotlin.code.style>
     </properties>
 
@@ -70,13 +70,13 @@ Here's what the `pom.xml` looks like for this example:
         </dependency>
         <dependency> <!-- Kotlin Spark API dependency -->
             <groupId>org.jetbrains.kotlinx.spark</groupId>
-            <artifactId>kotlin-spark-api-3.2</artifactId>
-            <version>1.1.0</version>
+            <artifactId>kotlin-spark-api_3.3.0_2.13</artifactId>
+            <version>1.2.0</version>
         </dependency>
         <dependency> <!-- Spark dependency -->
             <groupId>org.apache.spark</groupId>
-            <artifactId>spark-sql_2.12</artifactId>
-            <version>3.2.1</version>
+            <artifactId>spark-sql_2.13</artifactId>
+            <version>3.3.0</version>
         </dependency>
     </dependencies>
 
@@ -146,7 +146,7 @@ Here's what the `build.gradle` looks like for this example:
 
 ```groovy
 plugins {
-  id 'org.jetbrains.kotlin.jvm' version '1.6.21'
+  id 'org.jetbrains.kotlin.jvm' version '1.7.10'
   id 'com.github.johnrengelman.shadow' version '5.2.0'
 }
 
@@ -159,10 +159,10 @@ repositories {
 
 dependencies {
   // Kotlin stdlib
-  implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.6.21'
+  implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.7.10'
   // Kotlin Spark API
-  implementation 'org.jetbrains.kotlinx.spark:kotlin-spark-api-3.2:1.1.0'  // Apache Spark
-  compileOnly 'org.apache.spark:spark-sql_2.12:3.2.1'
+  implementation 'org.jetbrains.kotlinx.spark:kotlin-spark-api_3.3.0_2.13:1.2.0'  // Apache Spark
+  compileOnly 'org.apache.spark:spark-sql_2.13:3.3.0'
 }
 
 compileKotlin {
