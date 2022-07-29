@@ -7,7 +7,15 @@ To it, simply add
 to the top of your notebook. This will get the latest version of the API, together with the latest version of Spark.
 To define a certain version of Spark or the API itself, simply add it like this:
 ```jupyterpython
-%use spark(spark=3.2, v=1.1.0)
+%use spark(spark=3.3.0, scala=2.13, v=1.1.0)
+```
+Other arguments you can pass in this `%use` magic include `displayLimit` and `displayTruncate`:
+```jupyterpython
+%use spark(displayLimit=30, displayTruncate=-1)
+```
+As well as any Spark property you like:
+```jupyterpython
+%use spark(spark.app.name=MyApp, spark.master=local[*])
 ```
 
 Inside the notebook a Spark session will be initiated automatically. This can be accessed via the `spark` value.
@@ -15,7 +23,7 @@ Inside the notebook a Spark session will be initiated automatically. This can be
 
 There is also support for HTML rendering of Datasets and simple (Java)RDDs.
 Check out the [example](examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/JupyterExample.ipynb) as well.
-The looks of these renders can be adjusted by setting either `DISPLAY_TRUNCATE` (which adjusts the number of characters per cell) or `DISPLAY_LIMIT` (which adjusts the number of rows per table).
+The looks of these renders can be adjusted by setting either `sparkProperties.displayTruncate` (which adjusts the number of characters per cell) or `sparkProperties.displayLimit` (which adjusts the number of rows per table).
 
 
 To use Spark Streaming abilities, instead use
