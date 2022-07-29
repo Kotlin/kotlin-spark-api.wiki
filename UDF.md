@@ -1,3 +1,6 @@
+## Example
+See the [examples in code](https://github.com/Kotlin/kotlin-spark-api/blob/main/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/UDFs.kt).
+
 ## UDF API specification
 
 `A(BCD)EF`:
@@ -25,5 +28,3 @@
     - `.register(name: String)`. Will register the (vararg) UDF or UDAF with (new) name.
     - `.withName(name: String)`. Will give the (named) udf the (new) name `name`.
 
-## Example
-See the [examples in code](https://github.com/Kotlin/kotlin-spark-api/blob/main/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/UDFs.kt).
