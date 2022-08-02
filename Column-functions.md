@@ -74,7 +74,7 @@ used to solve inclusive/exclusive situations for a range. So, instead of `betwee
 dataset.where( col("colA") inRangeOf 0..2 )
 ```
 
-Also, for columns containing map- or array like types, instead of `getItem()` we have:
+Also, for columns containing map- or array-like types, instead of `getItem()` we have:
 
 ```kotlin
 dataset.where( col("colB")[0] geq 5 )
@@ -82,11 +82,11 @@ dataset.where( col("colB")[0] geq 5 )
 
 ## Using reflection for Column names
 Finally, thanks to Kotlin reflection, we can provide a type- and refactor safe way
-to create `TypedColumn`s and with those a new Dataset from pieces of another using the `selectTyped()` function, added to the API:
+to create `TypedColumn`s and with those, a new Dataset from pieces of another using the `select()` function:
 ```kotlin
 val dataset: Dataset<YourClass> = ...
-val newDataset: Dataset<Tuple2<TypeA, TypeB>> = dataset.selectTyped(col(YourClass::colA), col(YourClass::colB))
+val newDataset: Dataset<Tuple2<TypeA, TypeB>> = dataset.select(col(YourClass::colA), col(YourClass::colB))
 
 // Alternatively, for instance when working with a Dataset<Row>
-val typedDataset: Dataset<Tuple2<String, Int>> = otherDataset.selectTyped(col("a").`as`<String>(), col("b").`as`<Int>())
+val typedDataset: Dataset<Tuple2<String, Int>> = otherDataset.select(col<_, String>("a"), col<_, Int>("b"))
 ```
