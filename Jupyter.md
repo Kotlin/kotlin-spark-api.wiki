@@ -7,7 +7,7 @@ To it, simply add
 to the top of your notebook. This will get the latest version of the API, together with the latest version of Spark.
 To define a certain version of Spark or the API itself, simply add it like this:
 ```jupyterpython
-%use spark(spark=3.3.1, scala=2.13, v=1.2.3)
+%use spark(spark=3.3.2, scala=2.13, v=1.2.4)
 ```
 Other arguments you can pass in this `%use` magic include `displayLimit` and `displayTruncate`:
 ```jupyterpython
@@ -34,4 +34,4 @@ in whichever cell you want.
 Check out the [example](https://github.com/Kotlin/kotlin-spark-api/blob/release/examples/src/main/kotlin/org/jetbrains/kotlinx/spark/examples/JupyterExample.ipynb).
 If a running stream is interrupted by Jupyter, an attempt will be made to close the stream itself so no Spark session will remain running in the background.
 
-NOTE: You need `kotlin-jupyter-kernel` to be at least version 0.11.0.140 for the Kotlin Spark API to work. Also, if the `%use spark` magic does not output "Spark session has been started...", and `%use spark-streaming` doesn't work at all, add `%useLatestDescriptors` above it.
+NOTE: You need an up-to-date`kotlin-jupyter-kernel` for the Kotlin Spark API to work. Also, if the `%use spark` magic does not output "Spark session has been started...", and `%use spark-streaming` doesn't work at all, add `%useLatestDescriptors` above it.
