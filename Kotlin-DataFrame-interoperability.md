@@ -188,5 +188,39 @@ Even if you don't have data class, but a `@DataSchema interface`, you can still 
 
 If instead you don't have typing information and you want to convert a Spark `Dataset<Row>`(`DataFrame`) to a Kotlin `DataFrame<Any?>` we need some conversion:
 ```kotlin
-TODO
+import org.apache.spark.sql.*
+import org.apache.spark.sql.types.StructType
+import org.jetbrains.kotlinx.dataframe.*
+import org.jetbrains.kotlinx.dataframe.annotations.DataSchema
+import org.jetbrains.kotlinx.dataframe.api.*
+import org.jetbrains.kotlinx.spark.api.*
+
+fun Dataset<Row>.toKotlinDataFrame(schema: StructType = schema(), prefix: List<String> = emptyList()): AnyFrame =
+    schema.fields().map {
+        val name = it.name()
+        when (val dataType = it.dataType()) {
+            is StructType ->
+                DataColumn.createColumnGroup(
+                    name = name,
+                    df = toKotlinDataFrame(dataType, prefix + name),
+                )
+
+            else ->
+                DataColumn.createWithTypeInference(
+                    name = name,
+                    values = select((prefix + name).joinToString("."))
+                        .collectAsList()
+                        .map { it[0] },
+                    nullable = it.nullable(),
+                )
+        }
+    }.toDataFrame()
+
+withSpark {
+    // Spark Dataset
+    val ds: Dataset<Row> = ...
+
+    val kotlinDf: DataFrame<*> = ds.toKotlinDataFrame()
+    
+}
 ```
