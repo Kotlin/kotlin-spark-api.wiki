@@ -5,6 +5,11 @@ Since [Kotlin DataFrame](https://github.com/Kotlin/dataframe) is becoming the mo
 If you want to convert from Kotlin DataFrame to Spark DataSets, that's actually quite simple:
 
 ```kotlin
+import org.jetbrains.kotlinx.dataframe.*
+import org.jetbrains.kotlinx.dataframe.annotations.DataSchema
+import org.jetbrains.kotlinx.dataframe.api.*
+import org.jetbrains.kotlinx.spark.api.*
+
 @DataSchema
 data class Name(
     val firstName: String,
@@ -41,6 +46,22 @@ Note that `df.toList()`/`df.toListOf<>()` only works if the return type is a dat
 If you want to be able to convert a Kotlin DataFrame without `@DataSchema` to a Spark `Dataset<Row>` (`DataFrame`), we'll need to convert the schema as well:
 
 ```kotlin
+import org.apache.spark.api.java.JavaSparkContext
+import org.apache.spark.sql.*
+import org.apache.spark.sql.SparkSession
+import org.apache.spark.sql.types.*
+import org.apache.spark.unsafe.types.CalendarInterval
+import org.jetbrains.kotlinx.dataframe.*
+import org.jetbrains.kotlinx.dataframe.annotations.DataSchema
+import org.jetbrains.kotlinx.dataframe.api.*
+import org.jetbrains.kotlinx.dataframe.columns.ColumnKind.*
+import org.jetbrains.kotlinx.dataframe.schema.*
+import org.jetbrains.kotlinx.spark.api.*
+import java.math.*
+import java.sql.*
+import java.time.*
+import kotlin.reflect.*
+
 /**
  * Converts the DataFrame to a Spark Dataset of Rows using the provided SparkSession and JavaSparkContext.
  *
