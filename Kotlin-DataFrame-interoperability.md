@@ -1,6 +1,6 @@
 Since [Kotlin DataFrame](https://github.com/Kotlin/dataframe) is becoming the most popular in-memory data exploration tool for Kotlin, it might be beneficial to interop between the two table formats. There are plans in place for a separate interop library/module, but unless https://github.com/Kotlin/kotlin-spark-api/issues/195 is resolved, this would have to be 20+ libraries again... In the meantime, I'll thus provide the interop using some small snippets of code you can use in your own library:
 
-## Kotlin Dataframe to Spark DataSet/DataFrame
+## Kotlin Dataframe to Spark Dataset/DataFrame
 
 If you want to convert from Kotlin DataFrame to Spark DataSets, that's actually quite simple:
 
@@ -147,8 +147,46 @@ withSpark {
 }
 ```
 
-Note that DataFrames cannot contain frame columns as nested DataSets are not supported in Spark.
+Note that DataFrames cannot contain frame columns as nested Datasets are not supported in Spark.
 
-## Spark DataSet to Kotlin DataFrame
+## Spark Dataset to Kotlin DataFrame
 
+Converting Spark Datasets that are backed by data classes are again relatively simple:
+
+```kotlin
+@DataSchema
+data class Name(
+    val firstName: String,
+    val lastName: String,
+)
+
+@DataSchema
+data class Person(
+    val name: Name,
+    val age: Int,
+    val city: String?,
+    val weight: Int?,
+    val isHappy: Boolean,
+)
+
+withSpark {
+    // Spark Dataset
+    val ds: Dataset<Person> = listOf(
+        Person(Name("Alice", "Cooper"), 15, "London", 54, true),
+        Person(Name("Bob", "Dylan"), 45, "Dubai", 87, true),
+        Person(Name("Charlie", "Daniels"), 20, "Moscow", null, false),
+        Person(Name("Charlie", "Chaplin"), 40, "Milan", null, true),
+        Person(Name("Bob", "Marley"), 30, "Tokyo", 68, true),
+        Person(Name("Alice", "Wolf"), 20, null, 55, false),
+        Person(Name("Charlie", "Byrd"), 30, "Moscow", 90, true),
+    ).toDS()
+
+    val kotlinDf: DataFrame<Person> = ds.collectAsList().toDataFrame()
+}
+```
+Even if you don't have data class, but a `@DataSchema interface`, you can still `collectAsList().toDataFrame()` and then just `.cast<YourInterface>(verify = true)` or `.convertTo<YourInterface>()`.
+
+If instead you don't have typing information and you want to convert a Spark `Dataset<Row>`(`DataFrame`) to a Kotlin `DataFrame<Any?>` we need some conversion:
+```kotlin
 TODO
+```
