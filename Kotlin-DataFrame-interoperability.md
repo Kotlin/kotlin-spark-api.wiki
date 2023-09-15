@@ -1,6 +1,6 @@
 Since [Kotlin DataFrame](https://github.com/Kotlin/dataframe) is becoming the most popular in-memory data exploration tool for Kotlin, it might be beneficial to interop between the two table formats. There are plans in place for a separate interop library/module, but unless https://github.com/Kotlin/kotlin-spark-api/issues/195 is resolved, this would have to be 20+ libraries again... In the meantime, I'll thus provide the interop using some small snippets of code you can use in your own library:
 
-## Kotlin Dataframe to Spark
+## Kotlin Dataframe to Spark DataSet/DataFrame
 
 If you want to convert from Kotlin DataFrame to Spark DataSets, that's actually quite simple:
 
@@ -38,7 +38,7 @@ withSpark {
 ```
 Note that `df.toList()`/`df.toListOf<>()` only works if the return type is a data class, which is also what's needed for Spark.
 
-If you want to be able to convert a Kotlin DataFrame without `@DataSchema` to a Spark `Dataset<Row>`, we'll need to convert the schema as well:
+If you want to be able to convert a Kotlin DataFrame without `@DataSchema` to a Spark `Dataset<Row>` (`DataFrame`), we'll need to convert the schema as well:
 
 ```kotlin
 /**
