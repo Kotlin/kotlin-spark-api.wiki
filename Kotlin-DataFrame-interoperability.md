@@ -70,7 +70,7 @@ import kotlin.reflect.*
  * @return A Dataset of Rows representing the converted DataFrame.
  */
 fun DataFrame<*>.toSpark(spark: SparkSession, sc: JavaSparkContext): Dataset<Row> {
-    val rows = sc.toRDD(rows().map(DataRow<*>::toSpark))
+    val rows = sc.toRDD(rows().map { it.toSpark() })
     return spark.createDataFrame(rows, schema().toSpark())
 }
 
