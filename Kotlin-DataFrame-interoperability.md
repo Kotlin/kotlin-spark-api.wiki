@@ -224,3 +224,9 @@ withSpark {
     
 }
 ```
+
+## Jupyter
+
+For Jupyter, I've only got a couple of notes. If you want to use Spark and DataFrame in the same notebook, make sure you import DataFrame first! Like `%use dataframe, spark`. This is important, to introduce DataFrame to the classloader of Spark and can prevent lots of future errors.
+
+Also, note `withSpark {}` is not necessary, as a single Spark session is used while the notebook is opened.
